@@ -42,6 +42,11 @@ const routes = [
     component: HistoriqueView,
     meta: { requiresAuth: true }
   },
+  {
+  path: "/clients-simple",
+  name: "clientsSimple",
+  component: () => import("@/views/ClientsSimple.vue")
+},
   { 
     path: "/:pathMatch(.*)*", 
     name: "NotFound", 

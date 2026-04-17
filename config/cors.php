@@ -1,6 +1,10 @@
 <?php
 
 return [
+    'paths' => ['api/*'],
+'allowed_origins' => ['*'],
+'allowed_methods' => ['*'],
+'allowed_headers' => ['*'],
     /*
     |--------------------------------------------------------------------------
     | Cross-Origin Resource Sharing (CORS) Configuration
@@ -12,6 +16,7 @@ return [
     | processing an incoming CORS request.
     |
     */
+    /*
 
     'paths' => ['api/*', 'sanctum/csrf-cookie'],
 
@@ -34,4 +39,5 @@ return [
     'max_age' => 0,
 
     'supports_credentials' => true,
+    */
 ];

@@ -66,8 +66,8 @@ class AuthController extends Controller
             'name' => $validated['name'],
             'email' => $validated['email'],
             'password' => bcrypt($validated['password']),
-            'role' => 'user',
-            'is_active' => true,
+            // 'role' => 'user',
+            // 'is_active' => true,
         ]);
 
         $token = \Tymon\JWTAuth\Facades\JWTAuth::fromUser($user);

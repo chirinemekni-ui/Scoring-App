@@ -24,11 +24,11 @@ class CorsMiddleware
         $origin = $request->headers->get('origin');
 
         // Check if origin matches allowed origins or patterns
-        $isAllowed = in_array($origin, $allowedOrigins);
+        $isAllowed = in_array('*', $allowedOrigins, true) || in_array($origin, $allowedOrigins);
         
         if (!$isAllowed) {
             foreach (config('cors.allowed_origins_patterns', []) as $pattern) {
-                if (preg_match($pattern, $origin)) {
+                if ($origin && preg_match($pattern, $origin)) {
                     $isAllowed = true;
                     break;
                 }

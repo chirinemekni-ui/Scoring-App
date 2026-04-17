@@ -1,16 +1,16 @@
 <?php
-/*
+
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Http\Resources\ClientResource;
-use App\Services\T24Service;
 use App\Models\Client;
+use App\Services\T24Service;
 use Illuminate\Http\Request;
 
 class ClientController extends Controller
 {
-    protected T24Service $t24Service;
+    protected $t24Service;
 
     public function __construct(T24Service $t24Service)
     {
@@ -34,7 +34,10 @@ class ClientController extends Controller
 
     public function getClientDetails($id)
     {
-        $client = Client::with(['comptes.transactions', 'credits'])->find($id);
+        $client = Client::with(['comptes.transactions', 'credits'])
+            ->where('id', $id)
+            ->orWhere('numero_client', $id)
+            ->first();
 
         if (! $client) {
             return response()->json(['message' => 'Client not found'], 404);
@@ -64,19 +67,5 @@ class ClientController extends Controller
         ]);
 
         return new ClientResource($client);
-    }
-}
-*/
-namespace App\Http\Controllers;
-
-use Illuminate\Support\Facades\Http;
-
-class ClientController extends Controller
-{
-    public function getClients()
-    {
-        $response = Http::get('http://localhost:3000/api/clients');
-
-        return $response->json();
     }
 }

@@ -22,8 +22,10 @@ export function useAuth() {
       
       return { success: true }
     } catch (err) {
-      error.value = err.response?.data?.message || 'Login failed'
-      return { success: false, error: error.value }
+      const data = err.response?.data
+      const message = data?.message || data?.errors && Object.values(data.errors).flat()[0] || err.message || 'Login failed'
+      error.value = message
+      return { success: false, error: message }
     } finally {
       loading.value = false
     }
@@ -44,8 +46,10 @@ export function useAuth() {
 
       return { success: true }
     } catch (err) {
-      error.value = err.response?.data?.message || 'Registration failed'
-      return { success: false, error: error.value }
+      const data = err.response?.data
+      const message = data?.message || data?.errors && Object.values(data.errors).flat()[0] || err.message || 'Registration failed'
+      error.value = message
+      return { success: false, error: message }
     } finally {
       loading.value = false
     }
