@@ -9,7 +9,7 @@ class ClientResource extends JsonResource
     public function toArray($request): array
     {
         return [
-            'id' => $this->id,
+            'id' => $this->id_client,
             'numero_client' => $this->numero_client,
             'nom' => $this->nom,
             'prenom' => $this->prenom,

@@ -28,7 +28,7 @@
           </svg>
         </div>
         <div>
-          <div class="stat-num">{{ clients.length }}</div>
+          <div class="stat-num">{{ metadata.total }}</div>
           <div class="stat-lbl">Total clients</div>
         </div>
       </div>
@@ -168,6 +168,7 @@ const loading = ref(false)
 const error = ref('')
 
 const clients = ref([])
+const metadata = ref({})
 
 // Fetch clients from API
 const fetchClients = async () => {
@@ -176,7 +177,9 @@ const fetchClients = async () => {
   try {
     const response = await clientService.getClients()
     // Handle both paginated and non-paginated responses
-    clients.value = response.data.data || response.data
+    clients.value = response.data.data
+    metadata.value = response.data.meta || {}
+
   } catch (err) {
     error.value = err.response?.data?.message || 'Erreur lors du chargement des clients'
     console.error('Error fetching clients:', err)

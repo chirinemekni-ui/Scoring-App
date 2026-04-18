@@ -19,17 +19,14 @@ class ClientController extends Controller
 
     public function index(Request $request)
     {
-        $clients = Client::query()->paginate(15);
+        $validated = $request->validate([
+            // 'search' => 'nullable|string',
+            'page' => 'nullable|integer',
+            'per_page' => 'nullable|integer|max:100',
+        ]);
+        $clients = Client::query()->paginate($validated['per_page'] ?? 15, ['*'], 'page', $validated['page'] ?? 1);
 
         return ClientResource::collection($clients);
-    }
-
-    public function getAllClients(Request $request)
-    {
-        $clients = Client::with(['comptes', 'credits'])
-            ->paginate(20);
-
-        return response()->json($clients);
     }
 
     public function getClientDetails($id)
@@ -46,9 +43,11 @@ class ClientController extends Controller
         return response()->json($client);
     }
 
-    public function show(Client $client)
+    public function show($id)
     {
-        return new ClientResource($client->load('scores', 'historiqueScores'));
+        $client = Client::where('id_client', $id)->firstOrFail();
+
+        return new ClientResource($client);
     }
 
     public function syncFromT24(Client $client)

@@ -14,6 +14,7 @@ class Client extends Model
 
     protected $connection = 'oracle';
     protected $table = 'clients';
+    // protected $primaryKey = 'id_client';
     public $timestamps = false;
 
     protected $fillable = [

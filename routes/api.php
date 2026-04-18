@@ -39,7 +39,7 @@ Route::prefix('v1')->group(function () {
         Route::get('clients/{client}', [ClientController::class, 'show']);
         Route::post('clients/{client}/sync', [ClientController::class, 'syncFromT24']);
 
-        Route::get('scores', [ScoreController::class, 'index'])->middleware('role:analyst,admin');
+        Route::get('scores', [ScoreController::class, 'index']); //->middleware('role:analyst,admin');
         Route::get('scores/{score}', [ScoreController::class, 'show'])->middleware('role:analyst,admin');
         Route::get('clients/{client}/scores', [ScoreController::class, 'history'])->middleware('role:analyst,admin');
         Route::post('scores/calculate', [ScoreController::class, 'calculate'])->middleware('role:analyst,admin');
