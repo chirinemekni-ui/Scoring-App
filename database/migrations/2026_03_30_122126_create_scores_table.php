@@ -10,13 +10,33 @@ return new class extends Migration
     {
         Schema::create('scores', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('client_id')->constrained('clients')->onDelete('cascade');
+
+            // ❌ DON'T use foreignId (it assumes numeric "id")
+            // ✔ use same type as real PK: VARCHAR2(20)
+            $table->string('client_id', 20);
+
             $table->decimal('score_total', 5, 2)->default(0);
-            $table->enum('niveau_risque', ['faible', 'moyen', 'eleve'])->default('moyen');
+
+            $table->string('niveau_risque', 20)->default('moyen');
+
             $table->json('detail_scores')->nullable();
-            $table->foreignId('calculated_by')->constrained('users')->onDelete('cascade');
+
+            $table->unsignedBigInteger('calculated_by');
+
             $table->timestamp('calculated_at')->nullable();
+
             $table->timestamps();
+
+            // Foreign keys (manual)
+            $table->foreign('client_id')
+                ->references('ID_CLIENT')
+                ->on('CLIENTS')
+                ->onDelete('cascade');
+
+            $table->foreign('calculated_by')
+                ->references('ID')
+                ->on('USERS')
+                ->onDelete('cascade');
         });
     }
 
